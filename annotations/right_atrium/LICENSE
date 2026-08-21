@@ -1,0 +1,15 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+This license applies only to the 39 AtriaCore-generated right-atrium reference
+masks in this directory. The license text and legal code are available at:
+https://creativecommons.org/licenses/by/4.0/
+
+Attribution: AtriaCore authors. Cite the AtriaCore manuscript and Karim R.
+CDEMRIS fibrosis scar challenge dataset, version 5,
+doi:10.6084/m9.figshare.4214532.v5.
+
+The source cDEMRIS images and published left-atrium masks are separately
+licensed by their source repository. This file does not grant rights to those
+source materials, and the root Apache License 2.0 does not apply to these 39
+mask files. Repository-authored supporting documentation and metadata in this
+directory remain covered by the root Apache License 2.0.

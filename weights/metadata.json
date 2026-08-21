@@ -1,0 +1,22 @@
+{
+  "original_sha256": "55f5f12ab8c2905b0a4e4d980c76ae38e5a27cfccff066dc3ba14138d67c67dc",
+  "inference_sha256": "b8fdd5fbbcaf1d5e567a6b0fd15d7d362bbeb5c7be1d118d5d85ad4420201edf",
+  "network_key_count": 567,
+  "parameter_count": 105546632,
+  "trainer_name": "nnUNetTrainerAHSRSRCBCC",
+  "configuration": "3d_fullres",
+  "fold": 4,
+  "mirroring_axes": [
+    0,
+    1,
+    2
+  ],
+  "release_tag": "v0.1.0",
+  "asset_name": "atriacore-fold4-inference-v0.1.0.pth",
+  "asset_url": "https://github.com/LCZ0824/AtriaCore/releases/download/v0.1.0/atriacore-fold4-inference-v0.1.0.pth",
+  "license_status": "active",
+  "license": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "AtriaCore authors. Cite the AtriaCore manuscript and nnU-Net when using these weights.",
+  "release_scope": "inference-only fold-4 checkpoint asset"
+}

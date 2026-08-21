@@ -1,0 +1,11 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+This license applies only to the inference-only model asset
+`atriacore-fold4-inference-v0.1.0.pth` published in the AtriaCore `v0.1.0`
+Release. The license text and legal code are available at:
+https://creativecommons.org/licenses/by/4.0/
+
+Attribution: AtriaCore authors. Cite the AtriaCore manuscript and nnU-Net when
+using these weights. The root Apache License 2.0 does not apply to this model
+asset. Repository-authored supporting documentation and metadata in this
+directory remain covered by the root Apache License 2.0.

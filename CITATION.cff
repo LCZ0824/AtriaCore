@@ -1,0 +1,68 @@
+cff-version: 1.2.0
+message: "Please cite AtriaCore and nnU-Net when using this software."
+title: "AtriaCore"
+type: software
+version: 0.1.0
+license: Apache-2.0
+repository-code: "https://github.com/LCZ0824/AtriaCore"
+authors:
+  - family-names: Lin
+    given-names: Chengze
+  - family-names: Zhang
+    given-names: Ning
+  - family-names: Ni
+    given-names: Hanwen
+  - family-names: Cao
+    given-names: Qing
+  - family-names: Lan
+    given-names: Yongyin
+  - family-names: Zeng
+    given-names: Zi
+  - family-names: Zhuang
+    given-names: Lingfang
+  - family-names: Xie
+    given-names: Yun
+  - family-names: Chen
+    given-names: Kang
+preferred-citation:
+  type: unpublished
+  title: "Deep Learning for Automated Biatrial Cavity Segmentation From Late Gadolinium Enhancement MRI in Patients With Atrial Fibrillation"
+  authors:
+    - family-names: Lin
+      given-names: Chengze
+    - family-names: Zhang
+      given-names: Ning
+    - family-names: Ni
+      given-names: Hanwen
+    - family-names: Cao
+      given-names: Qing
+    - family-names: Lan
+      given-names: Yongyin
+    - family-names: Zeng
+      given-names: Zi
+    - family-names: Zhuang
+      given-names: Lingfang
+    - family-names: Xie
+      given-names: Yun
+    - family-names: Chen
+      given-names: Kang
+references:
+  - type: article
+    title: "nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation"
+    authors:
+      - family-names: Isensee
+        given-names: Fabian
+      - family-names: Jaeger
+        given-names: Paul F.
+      - family-names: Kohl
+        given-names: Simon A. A.
+      - family-names: Petersen
+        given-names: Jens
+      - family-names: Maier-Hein
+        given-names: Klaus H.
+    journal: "Nature Methods"
+    year: 2021
+    volume: 18
+    start: 203
+    end: 211
+    doi: 10.1038/s41592-020-01008-z

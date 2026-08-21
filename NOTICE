@@ -1,0 +1,18 @@
+AtriaCore
+Copyright 2026 Chengze Lin, Ning Zhang, Hanwen Ni, Qing Cao, Yongyin Lan,
+Zi Zeng, Lingfang Zhuang, Yun Xie, and Kang Chen
+
+This distribution is based on nnU-Net v2.6.2, Copyright 2019 Division of
+Medical Image Computing, German Cancer Research Center (DKFZ), and uses the
+dynamic-network-architectures package, Copyright 2022 Division of Medical
+Image Computing, German Cancer Research Center (DKFZ). Both upstream works are
+distributed under the Apache License 2.0.
+
+Files under `src/atriacore/` are modified or newly added for the AtriaCore
+research implementation. See THIRD_PARTY_LICENSES.md.
+
+Apache License 2.0 applies to the AtriaCore code and repository-authored
+documentation and metadata, including the supporting files under
+`annotations/right_atrium/` and `weights/`. It does not apply to the 39 RA mask
+files or the inference-only model asset. Those files are separately licensed
+under CC BY 4.0; see their controlling license files.

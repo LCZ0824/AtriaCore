@@ -1,0 +1,31 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e . pytest ruff
+      - name: Verify annotation hashes
+        working-directory: annotations/right_atrium
+        run: sha256sum -c SHA256SUMS
+      - run: python scripts/prepare_release_assets.py
+      - name: Verify generated release metadata is unchanged
+        run: >-
+          git diff --exit-code --
+          annotations/right_atrium/manifest.csv
+          annotations/right_atrium/dataset_metadata.json
+          annotations/right_atrium/SHA256SUMS
+          weights/metadata.json
+          weights/SHA256SUMS
+      - run: ruff check src/atriacore scripts/prepare_release_assets.py tests
+      - run: ruff format --check src/atriacore scripts/prepare_release_assets.py tests
+      - run: pytest -q

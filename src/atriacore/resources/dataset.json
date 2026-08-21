@@ -1,0 +1,14 @@
+{
+    "channel_names": {
+        "0": "MRI"
+    },
+    "labels": {
+        "background": 0,
+        "Left Atrium": 1,
+        "Right Atrium": 2
+    },
+    "numTraining": 100,
+    "numTest": 54,
+    "file_ending": ".nii.gz",
+    "name": "Dataset003_All"
+}
