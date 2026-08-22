@@ -363,13 +363,6 @@ def test_annotation_license_is_active_and_scoped() -> None:
     assert "AtriaCore authors" in license_text
     assert "39" in license_text
 
-    data_card = " ".join(
-        (ROOT / "docs/DATA_CARD.md").read_text(encoding="utf-8").split()
-    )
-    assert "annotation package is released under CC BY 4.0" in data_card
-    assert "source dataset license does not by itself authorize" in data_card
-    assert "AtriaCore manuscript" in data_card
-
 
 def test_weight_license_is_active_and_scoped_to_release_asset() -> None:
     metadata = json.loads((ROOT / "weights/metadata.json").read_text(encoding="utf-8"))
@@ -424,8 +417,6 @@ def test_public_release_files_contain_no_pending_authorization_markers() -> None
         "README.md",
         "NOTICE",
         "THIRD_PARTY_LICENSES.md",
-        "docs/DATA_CARD.md",
-        "docs/MODEL_CARD.md",
         "annotations/right_atrium/LICENSE",
         "annotations/right_atrium/README.md",
         "annotations/right_atrium/dataset_metadata.json",
@@ -448,12 +439,28 @@ def test_public_release_files_contain_no_pending_authorization_markers() -> None
     assert not [marker for marker in forbidden if marker in combined]
 
 
-def test_training_instructions_do_not_imply_training_data_are_included() -> None:
+def test_public_documentation_is_minimal() -> None:
+    assert not (ROOT / "docs/DATA_CARD.md").exists()
+    assert not (ROOT / "docs/MODEL_CARD.md").exists()
+
+    limits = {
+        "README.md": 220,
+        "NOTICE": 90,
+        "THIRD_PARTY_LICENSES.md": 120,
+        "annotations/right_atrium/README.md": 90,
+        "weights/README.md": 100,
+    }
+    for relative, maximum in limits.items():
+        words = (ROOT / relative).read_text(encoding="utf-8").split()
+        assert len(words) <= maximum, f"{relative}: {len(words)} words"
+
+
+def test_readme_does_not_claim_training_assets_are_included() -> None:
     readme = " ".join((ROOT / "README.md").read_text(encoding="utf-8").split())
 
-    assert "does not include the Dataset003_All training images" in readme
-    assert "complete biatrial training labels" in readme
-    assert "external RA masks are evaluation references, not training labels" in readme
+    assert "annotations/right_atrium/" in readme
+    assert "Dataset003_All" not in readme
+    assert "training labels" not in readme
 
 
 def test_readme_uses_the_thin_paper_model_cli() -> None:
@@ -479,11 +486,6 @@ def test_apache_license_scope_excludes_only_ra_masks_and_weight_asset() -> None:
     )
 
     for text in (readme, notice, third_party):
-        assert "Apache License 2.0" in text
-        assert "39 RA mask files" in text
-        assert "inference-only model asset" in text
-        assert "repository-authored documentation and metadata" in text
+        assert "Apache-2.0" in text
         assert "CC BY 4.0" in text
-    assert "root Apache License 2.0 does not apply to these 39 mask files" in (
-        annotation_license
-    )
+    assert "root Apache-2.0 license does not apply to these masks" in annotation_license
