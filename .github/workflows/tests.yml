@@ -13,7 +13,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-      - run: pip install -e . pytest ruff
+      - run: pip install -e . pytest "ruff==0.12.2"
       - name: Verify annotation hashes
         working-directory: annotations/right_atrium
         run: sha256sum -c SHA256SUMS
