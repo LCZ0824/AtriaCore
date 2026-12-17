@@ -6,8 +6,7 @@ Version 2 contains 38 binary RA masks (20 pre-ablation and 18 post-ablation). Va
 Entries `case_p21_post` and `case_p26_post` contain identical MRI
 volumes with different left atrial contours. We retained `case_p26_post`
 because its contours were more consistent across adjacent slices.
-Review corrected isolated voxels, small holes, and local
-boundary irregularities in nine RA masks.
+Version 2 includes corrections to isolated voxels, small holes, and local RA boundaries.
 
 Verify with `sha256sum -c SHA256SUMS`.
 
