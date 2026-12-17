@@ -72,7 +72,6 @@ RELEASE_CASES = (
     "case_p19_pre",
     "case_p19_post",
     "case_p21_pre",
-    "case_p21_post",
     "case_p23_pre",
     "case_p23_post",
     "case_p25_pre",
@@ -122,7 +121,7 @@ def build_annotation_manifest() -> None:
         missing = sorted(expected_cases - actual_cases)
         unexpected = sorted(actual_cases - expected_cases)
         raise ValueError(
-            f"标注病例集合与 external39 合同不一致：missing={missing}, "
+            f"标注病例集合与 external38 合同不一致：missing={missing}, "
             f"unexpected={unexpected}"
         )
 
@@ -163,7 +162,7 @@ def build_annotation_manifest() -> None:
         writer.writerows(rows)
     metadata = {
         "name": "AtriaCore paper-matched external right-atrium reference masks",
-        "version": "0.1.0",
+        "version": "2",
         "case_count": len(RELEASE_CASES),
         "pre_scans": sum(case.endswith("_pre") for case in RELEASE_CASES),
         "post_scans": sum(case.endswith("_post") for case in RELEASE_CASES),
@@ -177,11 +176,13 @@ def build_annotation_manifest() -> None:
         "annotation_license_url": CC_BY_40_URL,
         "public_redistribution_authorized": True,
         "attribution": ANNOTATION_ATTRIBUTION,
-        "release_scope": "39 RA-only external reference masks listed in release_cases",
+        "release_scope": "38 RA-only external reference masks listed in release_cases",
         "label_definition": {"0": "background", "1": "RA"},
         "release_cases": list(RELEASE_CASES),
         "excluded_source_center_cases": list(EXCLUDED_SOURCE_CENTER_CASES),
         "excluded_incorrect_view_scan": "case_p18_post",
+        "excluded_duplicate_scan": "case_p21_post",
+        "retained_duplicate_scan": "case_p26_post",
         "geometry": "NIfTI geometry preserved from the paper reference masks",
     }
     DATASET_METADATA.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")

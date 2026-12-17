@@ -36,7 +36,7 @@ Labels: `0=background`, `1=LA`, `2=RA`.
 
 ## Data
 
-`annotations/right_atrium/` contains 39 binary RA masks. See its README and
+`annotations/right_atrium/` contains 38 binary RA masks. See its README and
 `manifest.csv` for details.
 
 ## License

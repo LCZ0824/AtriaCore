@@ -82,7 +82,7 @@ def _write_mask(path: Path, *, dtype: np.dtype = np.dtype(np.uint8)) -> None:
     nib.save(nib.Nifti1Image(data, np.eye(4)), path)
 
 
-def test_manifest_builder_rejects_wrong_39_case_candidate(
+def test_manifest_builder_rejects_wrong_38_case_candidate(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     label_dir = tmp_path / "masks"
@@ -91,7 +91,7 @@ def test_manifest_builder_rejects_wrong_39_case_candidate(
         f"case_p{patient}_{phase}"
         for patient in range(11, 31)
         for phase in ("pre", "post")
-        if not (patient == 18 and phase == "post")
+        if not (patient in (18, 21) and phase == "post")
     )
     for case in wrong_cases:
         _write_mask(label_dir / f"{case}.nii.gz")
@@ -104,8 +104,10 @@ def test_manifest_builder_rejects_wrong_39_case_candidate(
         assets.build_annotation_manifest()
 
 
-def test_public_builder_freezes_the_exact_external39_contract() -> None:
-    assert len(assets.RELEASE_CASES) == 39
+def test_public_builder_freezes_the_exact_external38_contract() -> None:
+    assert len(assets.RELEASE_CASES) == 38
+    assert "case_p21_post" not in assets.RELEASE_CASES
+    assert "case_p26_post" in assets.RELEASE_CASES
     assert "case_p18_pre" in assets.RELEASE_CASES
     assert "case_p18_post" not in assets.RELEASE_CASES
     assert not {
@@ -361,7 +363,7 @@ def test_annotation_license_is_active_and_scoped() -> None:
     assert "CC BY 4.0" in license_text
     assert CC_BY_40_URL in license_text
     assert "AtriaCore authors" in license_text
-    assert "39" in license_text
+    assert "38" in license_text
 
 
 def test_weight_license_is_active_and_scoped_to_release_asset() -> None:
